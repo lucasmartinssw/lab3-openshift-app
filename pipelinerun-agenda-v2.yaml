@@ -1,0 +1,17 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: agenda-run-2
+  namespace: lucas-dev-lab-final
+spec:
+  pipelineRef:
+    name: agenda-pipeline
+  params:
+    - name: git-url
+      value: https://github.com/lucasmartinssw/lab3-openshift-app
+    - name: image
+      value: image-registry.openshift-image-registry.svc:5000/lucas-dev-lab-final/agenda:v2
+  workspaces:
+    - name: source
+      persistentVolumeClaim:
+        claimName: fonte-agenda-pvc
